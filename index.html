@@ -3,77 +3,119 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CAPTCHA Contact Form</title>
+  <title>Contact Us</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <main class="container">
     <h1>Contact Us</h1>
+
+    <div id="statusMessage" class="message" style="display: none;" role="status"></div>
+
     <form id="contactForm" novalidate>
-      <div class="form-group">
-        <label for="name">Name</label>
-        <input id="name" name="name" type="text" required placeholder="Enter your name" />
-      </div>
+      <label for="name">Name <span>*</span></label>
+      <input id="name" name="name" type="text" required placeholder="Enter your name" />
 
-      <div class="form-group">
-        <label for="email">Email</label>
-        <input id="email" name="email" type="email" required placeholder="Enter your email" />
-      </div>
+      <label for="email">Email <span>*</span></label>
+      <input id="email" name="email" type="email" required placeholder="Enter your email" />
 
-      <div class="form-group">
-        <label for="message">Message</label>
-        <textarea id="message" name="message" rows="4" required placeholder="Write your message"></textarea>
-      </div>
+      <label for="message">Message <span>*</span></label>
+      <textarea id="message" name="message" required placeholder="Write your message"></textarea>
 
-      <div class="form-group captcha-box">
-        <span id="captchaCode" class="refresh-text" aria-live="polite"></span>
+      <label>CAPTCHA <span>*</span></label>
+      <div class="captcha-row">
+        <canvas id="captchaCanvas" width="300" height="90" aria-label="CAPTCHA image"></canvas>
         <button type="button" id="refreshBtn" class="refresh-button" aria-label="Refresh CAPTCHA">&#8635;</button>
       </div>
+      <p class="refresh-text">Click refresh to generate a new code</p>
 
-      <div class="form-group">
-        <label for="captchaInput">Enter CAPTCHA</label>
-        <input id="captchaInput" type="text" required placeholder="Type the code above" />
-      </div>
+      <label for="captchaInput">Enter CAPTCHA <span>*</span></label>
+      <input id="captchaInput" name="captcha" type="text" required placeholder="Type the code above" />
 
-      <button type="submit">Submit</button>
-      <p id="statusMsg" role="status"></p>
+      <button type="submit" class="submit-button">Submit</button>
     </form>
   </main>
 
   <script>
     const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-    const captchaCodeEl = document.getElementById("captchaCode");
+    const canvas = document.getElementById("captchaCanvas");
+    const ctx = canvas.getContext("2d");
     const refreshBtn = document.getElementById("refreshBtn");
     const form = document.getElementById("contactForm");
-    const statusMsg = document.getElementById("statusMsg");
+    const statusMessage = document.getElementById("statusMessage");
+    let currentCode = "";
 
-    function generateCaptcha() {
-      let code = "";
-      for (let i = 0; i < 6; i++) {
-        code += chars[Math.floor(Math.random() * chars.length)];
-      }
-      captchaCodeEl.textContent = code;
+    function showStatus(text, type) {
+      statusMessage.textContent = text;
+      statusMessage.className = "message " + type;
+      statusMessage.style.display = "block";
     }
 
-    refreshBtn.addEventListener("click", generateCaptcha);
+    function drawCaptcha() {
+      currentCode = "";
+      for (let i = 0; i < 6; i++) {
+        currentCode += chars[Math.floor(Math.random() * chars.length)];
+      }
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = 0; i < 6; i++) {
+        ctx.strokeStyle = i % 2 === 0 ? "#c5d2f2" : "#dce3f0";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(Math.random() * canvas.width, Math.random() * canvas.height);
+        ctx.lineTo(Math.random() * canvas.width, Math.random() * canvas.height);
+        ctx.stroke();
+      }
+
+      ctx.font = "bold 36px Arial, Helvetica, sans-serif";
+      ctx.textBaseline = "middle";
+      const startX = 36;
+      const stepX = 40;
+
+      for (let i = 0; i < currentCode.length; i++) {
+        const angle = (Math.random() - 0.5) * 0.35;
+        const y = canvas.height / 2 + (Math.random() - 0.5) * 14;
+        ctx.save();
+        ctx.translate(startX + i * stepX, y);
+        ctx.rotate(angle);
+        ctx.fillStyle = "#102d63";
+        ctx.fillText(currentCode[i], 0, 0);
+        ctx.restore();
+      }
+    }
+
+    refreshBtn.addEventListener("click", () => {
+      drawCaptcha();
+      statusMessage.style.display = "none";
+    });
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
       const entered = document.getElementById("captchaInput").value.trim().toUpperCase();
-      const expected = captchaCodeEl.textContent.trim().toUpperCase();
 
-      if (entered !== expected) {
-        statusMsg.textContent = "Invalid CAPTCHA. Please try again.";
-        generateCaptcha();
+      if (!name || !email || !message) {
+        showStatus("Please fill in all required fields.", "error");
         return;
       }
 
-      statusMsg.textContent = "CAPTCHA verified. Note: Static Vercel preview does not run PHP backend.";
+      if (entered !== currentCode) {
+        showStatus("Invalid CAPTCHA. Please try again.", "error");
+        drawCaptcha();
+        return;
+      }
+
+      showStatus("CAPTCHA verified! (Note: PHP backend does not execute on Vercel.)", "success");
       form.reset();
-      generateCaptcha();
+      drawCaptcha();
     });
 
-    generateCaptcha();
+    drawCaptcha();
   </script>
 </body>
 </html>
