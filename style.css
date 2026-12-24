@@ -1,0 +1,353 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+body {
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f5f7ff,
+            #eef1fb
+        );
+
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 30px;
+}
+
+
+/* Main Card */
+
+.container {
+
+    width: 100%;
+
+    max-width: 700px;
+
+    background: #ffffff;
+
+    padding: 40px 45px;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 15px 40px
+        rgba(0, 0, 0, 0.12);
+}
+
+
+/* Heading */
+
+h1 {
+
+    text-align: center;
+
+    color: #102d63;
+
+    font-size: 42px;
+
+    margin-bottom: 35px;
+}
+
+
+/* Labels */
+
+label {
+
+    display: block;
+
+    color: #102d63;
+
+    font-size: 18px;
+
+    font-weight: 700;
+
+    margin-bottom: 8px;
+
+    margin-top: 20px;
+}
+
+
+label span {
+
+    color: #e53935;
+}
+
+
+/* Inputs */
+
+input,
+textarea {
+
+    width: 100%;
+
+    padding: 15px;
+
+    border: 1px solid #ccd3e0;
+
+    border-radius: 8px;
+
+    font-size: 16px;
+
+    color: #333;
+
+    outline: none;
+
+    transition: 0.2s;
+}
+
+
+input:focus,
+textarea:focus {
+
+    border-color: #2255d6;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(34, 85, 214, 0.10);
+}
+
+
+input::placeholder,
+textarea::placeholder {
+
+    color: #8b96aa;
+}
+
+
+textarea {
+
+    min-height: 120px;
+
+    resize: vertical;
+}
+
+
+/* CAPTCHA Row */
+
+.captcha-row {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin-top: 10px;
+}
+
+
+/* CAPTCHA Image */
+
+.captcha-row img {
+
+    width: 300px;
+
+    height: 90px;
+
+    border: 1px solid #bfc6d4;
+
+    border-radius: 5px;
+
+    display: block;
+
+    background: white;
+}
+
+
+/* Refresh Button */
+
+.refresh-button {
+
+    width: 70px;
+
+    height: 70px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: #1769e0;
+
+    color: white;
+
+    font-size: 38px;
+
+    cursor: pointer;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    transition: 0.2s;
+}
+
+
+.refresh-button:hover {
+
+    background: #0d52b8;
+
+    transform: scale(1.04);
+}
+
+
+/* Refresh Text */
+
+.refresh-text {
+
+    color: #1769e0;
+
+    font-size: 16px;
+
+    font-weight: 500;
+
+    margin-left: 315px;
+
+    margin-top: -3px;
+
+    margin-bottom: 5px;
+}
+
+
+/* Submit Button */
+
+.submit-button {
+
+    width: 100%;
+
+    margin-top: 25px;
+
+    padding: 16px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #1949c6;
+
+    color: white;
+
+    font-size: 20px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+
+.submit-button:hover {
+
+    background: #12399e;
+}
+
+
+/* Messages */
+
+.message {
+
+    padding: 13px;
+
+    border-radius: 7px;
+
+    margin-bottom: 20px;
+
+    text-align: center;
+
+    font-weight: 600;
+}
+
+
+.message.success {
+
+    background: #d9f5df;
+
+    color: #16752d;
+
+    border: 1px solid #a9dfb3;
+}
+
+
+.message.error {
+
+    background: #ffe0e0;
+
+    color: #b42323;
+
+    border: 1px solid #f0aaaa;
+}
+
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    body {
+
+        padding: 15px;
+    }
+
+
+    .container {
+
+        padding: 25px 20px;
+    }
+
+
+    h1 {
+
+        font-size: 32px;
+    }
+
+
+    .captcha-row {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+
+    .captcha-row img {
+
+        width: 100%;
+
+        height: auto;
+
+        max-width: 300px;
+    }
+
+
+    .refresh-button {
+
+        width: 55px;
+
+        height: 55px;
+
+        font-size: 30px;
+    }
+
+
+    .refresh-text {
+
+        margin-left: 0;
+
+        margin-top: 5px;
+    }
+
+}
